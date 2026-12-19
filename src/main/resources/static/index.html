@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Munshi</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<header><h1>Munshi</h1><span>orders to check</span><a href="/chat.html" target="_blank">Pretend WhatsApp</a></header>
+<main>
+  <section id="orders" aria-label="Orders"></section>
+  <aside>
+    <div class="card"><h2>Needs your answer</h2><div id="attention"></div></div>
+    <div class="card"><h2>Ask about the shop</h2>
+      <form class="line" id="ask"><input placeholder="Aaj kitni bikri hui?" aria-label="Question" autocomplete="off"><button class="main">Ask</button></form>
+      <p id="answer" aria-live="polite"></p><p class="soft" id="lookups">It only reads the books. It cannot change them.</p></div>
+    <div class="card"><h2>Khata</h2><div id="khata"></div></div>
+  </aside>
+</main>
+<div class="problem" id="problem" role="alert"></div>
+<datalist id="products"></datalist>
+<script type="module">
+import { el, api } from './app.js';
+const $ = id => document.getElementById(id);
+let products = [], fixing = null, shown = {};
+
+function problem(message) { $('problem').textContent = message; setTimeout(() => $('problem').textContent = '', 5000); }
+async function act(action) { try { await action(); fixing = null; } catch (e) { problem(e.message); } await refresh(true); }
+
+// ---- orders ----
+function line(order, l) {
+  const open = l.state === 'WHICH' || l.state === 'HOW_MUCH';
+  const title = l.product ? (l.amount ? l.amount + ' ' : '') + l.product : l.state === 'NOT_SOLD' ? 'Not found in the shop' : 'Which one? ' + l.options.join(', ');
+  const row = el('div', { className: 'row' },
+    el('div', {}, title, ' ', open && el('span', { className: 'tag', textContent: 'customer was asked' }),
+      l.warning && el('span', { className: 'tag', textContent: l.warning })),
+    el('div', { textContent: l.state === 'OK' ? l.price : '' }),
+    el('button', { className: 'small', textContent: 'Fix', onclick: () => { fixing = fixing === l.id ? null : l.id; draw(); } }),
+    el('div', { className: 'said soft', textContent: 'Customer wrote: ' + [l.saidAmount, l.said].filter(Boolean).join(' ') }));
+  if (fixing === l.id) row.append(fixer(order, l));
+  return row;
+}
+
+function fixer(order, l) {
+  const product = el('input', { value: l.product ?? '', ariaLabel: 'Product' });
+  product.setAttribute('list', 'products');
+  const chosen = () => products.find(p => p.name === product.value);
+  const quantity = el('input', { type: 'number', min: '0', step: 'any', ariaLabel: 'Quantity' });
+  const size = p => p.loose ? (p.unit === 'PIECE' ? 1 : 1000) : p.packSize;
+  const hint = el('span', { className: 'soft' });
+  const update = () => { const p = chosen(); hint.textContent = !p ? 'Choose a product from the list' : p.loose ? (p.unit === 'PIECE' ? 'pieces' : 'kilos, ' + p.price) : 'packets, ' + p.price; };
+  if (chosen()) quantity.value = l.quantity ? l.quantity / size(chosen()) : 1;
+  product.oninput = update; update();
+  return el('div', { className: 'fix' }, product, quantity,
+    el('button', { className: 'main', textContent: 'Save', onclick: () => {
+      const p = chosen();
+      if (!p || !(quantity.value > 0)) return problem('Choose a product and a quantity');
+      act(() => api(`/api/shop/orders/${order.id}/lines/${l.id}`, 'PUT', { version: order.version, productId: p.id, quantity: Math.round(quantity.value * size(p)) }));
+    } }),
+    hint, el('span'),
+    el('button', { className: 'small', textContent: 'Remove', onclick: () => act(() => api(`/api/shop/orders/${order.id}/lines/${l.id}?version=${order.version}`, 'DELETE')) }));
+}
+
+function card(order) {
+  const confirm = payBy => act(() => api(`/api/shop/orders/${order.id}/confirm`, 'POST', { version: order.version, payBy }));
+  return el('article', { className: 'card' },
+    el('div', { className: 'top' }, el('h2', { textContent: order.customer }), el('span', { className: 'soft', textContent: 'Order ' + order.id })),
+    ...order.lines.map(l => line(order, l)),
+    el('div', { className: 'total' }, el('span', { textContent: 'Total' }), el('span', { textContent: order.total })),
+    el('div', { className: 'actions' },
+      el('button', { className: 'main', disabled: !order.ready, textContent: 'Confirm, write in khata', onclick: () => confirm('KHATA') }),
+      el('button', { disabled: !order.ready, textContent: 'Confirm, cash / UPI', onclick: () => confirm('CASH') }),
+      el('button', { textContent: 'Reject', onclick: () => act(() => api(`/api/shop/orders/${order.id}/reject?version=${order.version}`, 'POST')) })));
+}
+
+// ---- the side ----
+function waiting(m) {
+  const reply = el('input', { placeholder: 'Reply, or leave empty', ariaLabel: 'Reply to ' + m.customer });
+  return el('div', { className: 'row' },
+    el('div', { className: 'said' }, el('b', { textContent: m.customer + ': ' }), m.body, el('div', { className: 'soft', textContent: m.reason ?? '' })),
+    reply, el('button', { className: 'small', textContent: 'Done', onclick: () => act(() => api('/api/shop/attention/' + m.id, 'POST', { text: reply.value })) }));
+}
+
+function owes(k) {
+  const rupees = el('input', { type: 'number', min: '1', placeholder: 'Rupees paid', ariaLabel: 'Rupees paid by ' + k.customer });
+  return el('div', { className: 'row' }, el('div', { textContent: k.customer }), el('div', { textContent: k.balance }), el('span'),
+    ...(k.owes ? [rupees, el('button', { className: 'small', textContent: 'Paid', onclick: () => rupees.value > 0
+      ? act(() => api(`/api/shop/khata/${k.customerId}/payment`, 'POST', { rupees: rupees.value }))
+      : problem('How many rupees were paid?') })] : []));
+}
+
+$('ask').onsubmit = async e => {
+  e.preventDefault();
+  const input = e.target.querySelector('input'), button = e.target.querySelector('button');
+  if (!input.value.trim()) return;
+  button.disabled = true; $('answer').textContent = 'Looking it up...'; $('lookups').textContent = '';
+  try {
+    const a = await api('/api/shop/ask', 'POST', { text: input.value, conversation });
+    $('answer').textContent = a.text; $('lookups').textContent = a.lookups.length ? 'From the books: ' + a.lookups.join(', ') : '';
+  } catch (error) { $('answer').textContent = ''; problem(error.message); }
+  button.disabled = false;
+};
+const conversation = crypto.randomUUID();
+
+// ---- keeping it fresh ----
+let data = {};
+function draw() {
+  $('orders').replaceChildren(...(data.orders.length ? data.orders.map(card) : [el('div', { className: 'card empty', textContent: 'No orders are waiting. Open the pretend WhatsApp and send one.' })]));
+}
+function part(id, items, view, empty) {
+  const now = JSON.stringify(items);
+  if (shown[id] === now || $(id).contains(document.activeElement) && document.activeElement.value) return;   // do not delete a half-written reply
+  shown[id] = now;
+  $(id).replaceChildren(...(items.length ? items.map(view) : [el('p', { className: 'soft', textContent: empty })]));
+}
+async function refresh(force) {
+  const [orders, attention, khata] = await Promise.all([api('/api/shop/orders'), api('/api/shop/attention'), api('/api/shop/khata')]);
+  data = { orders };
+  const now = JSON.stringify(orders);
+  if (force || shown.orders !== now && fixing === null) { shown.orders = now; draw(); }
+  part('attention', attention, waiting, 'Nothing is waiting.');
+  part('khata', khata, owes, 'No customers yet.');
+}
+products = await api('/api/shop/products');
+$('products').append(...products.map(p => el('option', { value: p.name })));
+await refresh(true);
+setInterval(() => refresh().catch(() => {}), 1500);
+</script>
+</body>
+</html>

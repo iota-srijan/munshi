@@ -1,0 +1,97 @@
+spring:
+  application:
+    name: munshi
+  profiles:
+    group:
+      local: demo
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/munshi}
+    username: ${DB_USER:munshi}
+    password: ${DB_PASSWORD:}
+  http:
+    clients:
+      connect-timeout: 3s
+      read-timeout: 60s        # a model that hangs must not block the shop for ever
+  ai:
+    model:
+      chat: ollama
+      embedding: ollama
+    retry:
+      max-attempts: 2          # our own queue tries again later, so there is no need to insist here
+    ollama:
+      base-url: ${OLLAMA_URL:http://localhost:11434}
+      chat:
+        model: qwen2.5:7b
+        temperature: 0         # reading is copying, there is nothing to be creative about
+        seed: 7
+        num-ctx: 4096
+        num-predict: 800       # stops an answer that never ends
+        keep-alive: 30m
+      embedding:
+        model: embeddinggemma
+
+munshi:
+  shop-name: Apni Dukaan
+  password: ${MUNSHI_PASSWORD:}
+  search:
+    candidates: 8
+    query-prefix: "task: search result | query: "
+    document-prefix: "title: none | text: "
+  telegram:
+    token: ${TELEGRAM_BOT_TOKEN:}
+
+logging:
+  level:
+    org.springframework.ai.vectorstore.SimpleVectorStore: warn   # one line per product at every start
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+
+---
+# For your own laptop: brings its own database and a pretend WhatsApp. The password is only for this profile.
+spring:
+  config:
+    activate:
+      on-profile: local
+server:
+  address: 127.0.0.1
+munshi:
+  password: ${MUNSHI_PASSWORD:munshi-local}
+  local-db:
+    port: 54350
+    folder: ${user.home}/.munshi/db
+
+---
+# Claude instead of the local model. Embeddings still come from Ollama.
+spring:
+  config:
+    activate:
+      on-profile: claude
+  ai:
+    model:
+      chat: anthropic
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      chat:
+        model: claude-haiku-5-5
+        max-tokens: 800
+
+---
+# Runs the eval messages and stops. It gets a new database every time, so words learned in the shop cannot help it.
+spring:
+  config:
+    activate:
+      on-profile: evals
+  main:
+    web-application-type: none
+munshi:
+  retry-every: 1h
+  local-db:
+    port: 54351
+    temporary: true
+logging:
+  level:
+    root: warn

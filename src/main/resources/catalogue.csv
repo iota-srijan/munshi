@@ -1,0 +1,93 @@
+sku;name;category;unit;loose;pack;rupees;words
+MILK-AMUL-TAAZA-500;Amul Taaza Toned Milk 500 ml;dairy;ML;no;500;29;doodh, dudh, दूध, taaza, amul taaza, toned milk, amul doodh, patla doodh
+MILK-AMUL-GOLD-500;Amul Gold Full Cream Milk 500 ml;dairy;ML;no;500;35;doodh, dudh, दूध, amul gold, full cream, gold doodh, amul doodh, gaadha doodh
+MILK-MD-COW-500;Mother Dairy Cow Milk 500 ml;dairy;ML;no;500;30;doodh, dudh, दूध, cow milk, gaay ka doodh, mother dairy doodh
+CURD-AMUL-400;Amul Masti Curd 400 g;dairy;GRAM;no;400;35;dahi, दही, curd, amul dahi
+PANEER-AMUL-200;Amul Fresh Paneer 200 g;dairy;GRAM;no;200;95;paneer, पनीर
+BUTTER-AMUL-100;Amul Butter 100 g;dairy;GRAM;no;100;62;makhan, मक्खन, butter, amul butter
+GHEE-AMUL-500;Amul Ghee 500 ml;dairy;ML;no;500;330;ghee, घी, desi ghee
+CHEESE-AMUL-10;Amul Cheese Slices 10 pc;dairy;PIECE;no;10;150;cheese, cheese slice
+CHAACH-AMUL-400;Amul Masala Chaach 400 ml;dairy;ML;no;400;18;chaach, chhaachh, छाछ, mattha, buttermilk
+EGG;Egg;dairy;PIECE;yes;1;8;anda, ande, अंडा, अंडे, egg, eggs
+ATTA-AASHIRVAAD-5;Aashirvaad Whole Wheat Atta 5 kg;grain;GRAM;no;5000;285;aashirvaad, ashirwad, aashirvaad aata, branded aata
+ATTA-LOOSE;Chakki Atta (loose);grain;GRAM;yes;1000;42;aata, atta, ata, आटा, gehu ka aata, chakki aata
+MAIDA-LOOSE;Maida (loose);grain;GRAM;yes;1000;46;maida, मैदा
+SUJI-LOOSE;Suji (loose);grain;GRAM;yes;1000;50;suji, sooji, rava, सूजी
+BESAN-LOOSE;Besan (loose);grain;GRAM;yes;1000;110;besan, बेसन
+POHA-LOOSE;Poha (loose);grain;GRAM;yes;1000;60;poha, पोहा, chivda
+RICE-BASMATI;Basmati Rice (loose);grain;GRAM;yes;1000;120;chawal, chaawal, चावल, basmati, basmati chawal, rice
+RICE-SONA;Sona Masoori Rice (loose);grain;GRAM;yes;1000;62;chawal, chaawal, चावल, sona masoori, masuri, rice, roz wala chawal
+RICE-KOLAM;Broken Rice for Idli (loose);grain;GRAM;yes;1000;42;tukda chawal, idli chawal, idli rice
+DAL-ARHAR;Arhar / Toor Dal (loose);dal;GRAM;yes;1000;165;dal, daal, दाल, arhar, toor, tuar, arhar dal, peeli dal
+DAL-MOONG;Moong Dal, washed (loose);dal;GRAM;yes;1000;125;dal, daal, दाल, moong, mung, moong dal, dhuli moong
+DAL-CHANA;Chana Dal (loose);dal;GRAM;yes;1000;90;dal, daal, दाल, chana dal
+DAL-MASOOR;Masoor Dal (loose);dal;GRAM;yes;1000;100;dal, daal, दाल, masoor, laal dal
+DAL-URAD;Urad Dal (loose);dal;GRAM;yes;1000;140;dal, daal, दाल, urad, urad dal, kaali dal
+RAJMA-LOOSE;Rajma (loose);dal;GRAM;yes;1000;160;rajma, राजमा
+CHOLE-LOOSE;Kabuli Chana (loose);dal;GRAM;yes;1000;140;chole, chhole, kabuli chana, safed chana, छोले
+CHANA-KALA;Kala Chana (loose);dal;GRAM;yes;1000;95;kala chana, kaale chane, काला चना
+SUGAR-LOOSE;Sugar (loose);staple;GRAM;yes;1000;45;cheeni, chini, चीनी, shakkar, sugar
+JAGGERY-LOOSE;Jaggery (loose);staple;GRAM;yes;1000;60;gud, gur, गुड़, jaggery
+SALT-TATA-1;Tata Salt 1 kg;staple;GRAM;no;1000;28;namak, नमक, salt, tata namak
+OIL-MUSTARD-1;Fortune Mustard Oil 1 L;oil;ML;no;1000;175;tel, तेल, sarson, sarso ka tel, sarson ka tel, kachchi ghani, mustard oil
+OIL-SUN-1;Fortune Sunflower Oil 1 L;oil;ML;no;1000;160;tel, तेल, refined, sunflower, refined tel, fortune refined
+OIL-GROUNDNUT-1;Dhara Groundnut Oil 1 L;oil;ML;no;1000;195;tel, तेल, moongfali ka tel, groundnut oil, dhara
+HALDI-100;Everest Turmeric Powder 100 g;spice;GRAM;no;100;36;haldi, हल्दी, turmeric
+MIRCH-100;Everest Red Chilli Powder 100 g;spice;GRAM;no;100;52;laal mirch, lal mirch, mirchi powder, mirch powder, लाल मिर्च
+DHANIYA-POWDER-100;Everest Coriander Powder 100 g;spice;GRAM;no;100;38;dhaniya powder, pisa dhaniya, dhania powder, sookha dhaniya
+GARAM-MASALA-50;MDH Garam Masala 50 g;spice;GRAM;no;50;48;garam masala, गरम मसाला, mdh masala
+JEERA-100;Cumin Seeds 100 g;spice;GRAM;no;100;40;jeera, zeera, जीरा
+RAI-100;Mustard Seeds 100 g;spice;GRAM;no;100;15;rai, राई, sarson ke daane
+HING-20;Hing 20 g;spice;GRAM;no;20;75;hing, heeng, हींग
+SAMBAR-100;MTR Sambar Masala 100 g;spice;GRAM;no;100;68;sambar masala, sambhar masala
+ELAICHI-20;Green Cardamom 20 g;spice;GRAM;no;20;90;elaichi, ilaychi, इलायची
+ONION-LOOSE;Onion;vegetable;GRAM;yes;1000;35;pyaaz, pyaz, pyaj, kanda, प्याज, onion
+POTATO-LOOSE;Potato;vegetable;GRAM;yes;1000;28;aloo, aalu, alu, आलू, potato
+TOMATO-LOOSE;Tomato;vegetable;GRAM;yes;1000;40;tamatar, टमाटर, tomato
+CHILLI-GREEN;Green Chilli;vegetable;GRAM;yes;1000;80;hari mirch, हरी मिर्च
+CORIANDER-GREEN;Fresh Coriander Leaves;vegetable;GRAM;yes;1000;100;dhaniya, dhania, hara dhaniya, dhaniya patta, धनिया, kothmir
+GINGER-LOOSE;Ginger;vegetable;GRAM;yes;1000;120;adrak, अदरक, ginger
+GARLIC-LOOSE;Garlic;vegetable;GRAM;yes;1000;200;lehsun, lahsun, लहसुन, garlic
+LEMON;Lemon;vegetable;PIECE;yes;1;5;nimbu, nimboo, नींबू, lemon
+BANANA;Banana;vegetable;PIECE;yes;12;60;kela, kele, केला, केले, banana
+TEA-TATA-250;Tata Tea Premium 250 g;drink;GRAM;no;250;140;chai patti, chaipatti, chai, चाय, tata tea, tea
+TEA-REDLABEL-250;Brooke Bond Red Label Tea 250 g;drink;GRAM;no;250;150;chai patti, chaipatti, chai, चाय, red label, tea
+COFFEE-NESCAFE-50;Nescafe Classic Coffee 50 g;drink;GRAM;no;50;190;coffee, कॉफी, nescafe
+COKE-750;Coca-Cola 750 ml;drink;ML;no;750;40;coke, coca cola, cold drink, cold drinks, thanda
+SPRITE-750;Sprite 750 ml;drink;ML;no;750;40;sprite, cold drink, cold drinks, thanda
+FROOTI-600;Frooti Mango Drink 600 ml;drink;ML;no;600;40;frooti, mango juice, aam ka juice
+WATER-1;Bisleri Water 1 L;drink;ML;no;1000;20;paani, pani, पानी, bisleri, paani ki bottle
+MAGGI-70;Maggi Masala Noodles 70 g;snack;GRAM;no;70;14;maggi, maggie, मैगी, noodles
+PARLEG-100;Parle-G Biscuit 100 g;snack;GRAM;no;100;10;parle g, parleg, parle, biscuit, biskut, बिस्कुट
+MARIE-250;Britannia Marie Gold 250 g;snack;GRAM;no;250;35;marie, marie gold, biscuit, biskut, बिस्कुट
+GOODDAY-100;Britannia Good Day Cashew 100 g;snack;GRAM;no;100;25;good day, goodday, biscuit, biskut, बिस्कुट
+BREAD-WHITE-400;Britannia White Bread 400 g;snack;GRAM;no;400;45;bread, double roti, ब्रेड, white bread
+BREAD-BROWN-400;Britannia Brown Bread 400 g;snack;GRAM;no;400;55;brown bread, atta bread
+RUSK-300;Britannia Toastea Rusk 300 g;snack;GRAM;no;300;50;rusk, toast, suji toast
+NAMKEEN-BHUJIA-200;Haldiram Bhujia 200 g;snack;GRAM;no;200;55;bhujia, भुजिया, namkeen, aloo bhujia
+NAMKEEN-MIX-200;Haldiram Navratan Mixture 200 g;snack;GRAM;no;200;55;mixture, navratan, namkeen
+CHIPS-LAYS-50;Lay's Magic Masala Chips 50 g;snack;GRAM;no;50;20;chips, lays, चिप्स
+CHOC-DAIRYMILK;Cadbury Dairy Milk 24 g;snack;GRAM;no;24;20;dairy milk, dairymilk, chocolate, cadbury
+CHOC-KITKAT;Nestle KitKat 37 g;snack;GRAM;no;37;30;kitkat, kit kat, chocolate
+KETCHUP-500;Maggi Tomato Ketchup 500 g;snack;GRAM;no;500;130;ketchup, sauce, tomato sauce
+JAM-KISSAN-200;Kissan Mixed Fruit Jam 200 g;snack;GRAM;no;200;85;jam, kissan jam
+SURF-EXCEL-1;Surf Excel Easy Wash 1 kg;cleaning;GRAM;no;1000;150;surf, surf excel, सर्फ, washing powder, detergent
+TIDE-1;Tide Plus 1 kg;cleaning;GRAM;no;1000;125;tide, washing powder, detergent
+VIM-BAR-200;Vim Bar 200 g;cleaning;GRAM;no;200;20;vim, vim bar, bartan ka sabun, bartan dhone wala sabun
+HARPIC-500;Harpic Toilet Cleaner 500 ml;cleaning;ML;no;500;105;harpic, toilet cleaner
+LIZOL-500;Lizol Floor Cleaner 500 ml;cleaning;ML;no;500;115;lizol, phenyl, floor cleaner
+SCRUB-PAD;Scotch-Brite Scrub Pad;cleaning;PIECE;no;1;25;scrubber, scotch brite, juna
+AGARBATTI-CYCLE;Cycle Agarbatti Pack;household;PIECE;no;1;60;agarbatti, अगरबत्ती, dhoop batti
+MATCHBOX;Matchbox;household;PIECE;no;1;2;maachis, machis, माचिस, matchbox
+CANDLE-6;Candles, pack of 6;household;PIECE;no;6;40;mombatti, मोमबत्ती, candle
+MOSQUITO-REFILL;Good Knight Refill 45 ml;household;ML;no;45;85;good knight, machhar wali dawai, all out, refill
+BATTERY-AA;AA Battery Pair;household;PIECE;no;2;36;cell, battery, pencil cell
+SOAP-LUX-100;Lux Soap 100 g;personal;GRAM;no;100;38;sabun, साबुन, lux, nahane ka sabun, soap
+SOAP-DETTOL-75;Dettol Soap 75 g;personal;GRAM;no;75;40;sabun, साबुन, dettol, dettol sabun, soap
+SOAP-LIFEBUOY-100;Lifebuoy Soap 100 g;personal;GRAM;no;100;32;sabun, साबुन, lifebuoy, laal sabun, soap
+TOOTHPASTE-COLGATE-100;Colgate Strong Teeth 100 g;personal;GRAM;no;100;65;colgate, toothpaste, paste, टूथपेस्ट
+TOOTHBRUSH;Oral-B Toothbrush;personal;PIECE;no;1;30;toothbrush, tooth brush, brush
+SHAMPOO-CLINIC-180;Clinic Plus Shampoo 180 ml;personal;ML;no;180;120;shampoo, शैंपू, clinic plus
+HAIROIL-PARACHUTE-200;Parachute Coconut Oil 200 ml;personal;ML;no;200;110;parachute, nariyal tel, nariyal ka tel, baal ka tel, coconut oil
+PADS-WHISPER-8;Whisper Choice Pads 8 pc;personal;PIECE;no;8;45;whisper, pads, sanitary pads
+DIAPER-M-10;Pampers Pants Medium 10 pc;personal;PIECE;no;10;180;diaper, pampers, bachche ka diaper

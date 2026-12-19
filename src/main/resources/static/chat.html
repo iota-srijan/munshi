@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pretend WhatsApp</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<div class="phone">
+  <header><h1>Apni Dukaan</h1><input id="name" aria-label="Customer name"></header>
+  <div id="talk" aria-live="polite"></div>
+  <div class="tries" id="tries"></div>
+  <form id="form"><input id="text" placeholder="Message likhiye" autocomplete="off" aria-label="Message"><button class="main">Send</button></form>
+</div>
+<script type="module">
+import { el, api } from './app.js';
+const talk = document.getElementById('talk'), text = document.getElementById('text'), name = document.getElementById('name');
+name.value = localStorage.getItem('munshi-name') ?? 'Asha';
+name.onchange = () => { localStorage.setItem('munshi-name', name.value); shown = ''; refresh(); };
+const path = () => '/api/demo-chat/' + encodeURIComponent(name.value.trim() || 'Asha');
+for (const t of ['2 kilo aata aur doodh 2 packet', 'daant wala paste aur 20 rupaye ka dhaniya', 'आधा किलो प्याज', 'paneer kitne ka hai', 'mera hisaab bata do', 'kal wala order repeat karo'])
+  document.getElementById('tries').append(el('button', { type: 'button', textContent: t, onclick: () => send(t) }));
+let shown = '';
+async function refresh() {
+  const { bubbles, typing } = await api(path());
+  const now = JSON.stringify([bubbles, typing]);
+  if (now === shown) return;
+  shown = now;
+  talk.replaceChildren(...bubbles.map(b => el('div', { className: 'bubble' + (b.mine ? ' mine' : ''), textContent: b.text })),
+    ...(typing ? [el('div', { className: 'bubble soft', textContent: 'likh rahe hain...' })] : []));
+  talk.scrollTop = talk.scrollHeight;
+}
+async function send(message) {
+  if (!message.trim()) return;
+  await api(path(), 'POST', { text: message, id: crypto.randomUUID() });
+  refresh();
+}
+document.getElementById('form').onsubmit = e => { e.preventDefault(); send(text.value); text.value = ''; };
+refresh(); setInterval(() => refresh().catch(() => {}), 700);
+</script>
+</body>
+</html>
